@@ -47,6 +47,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Hashing.XxHash" Version="11.0.157" />
-        <PackageReference Include="Soenneker.Redis.Client" Version="11.0.2433" />
+        <PackageReference Include="Soenneker.Redis.Client" Version="11.0.2434" />
     </ItemGroup>
 </Project>
