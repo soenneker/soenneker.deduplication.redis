@@ -115,7 +115,9 @@ public sealed class RedisDedupe : IRedisDedupe
         {
             state.cacheKey.AsSpan().CopyTo(key);
             key[^17] = ':';
-            state.hash.TryFormat(key[^16..], out _, "x16");
+            Span<byte> bytes = stackalloc byte[sizeof(ulong)];
+            System.Buffers.Binary.BinaryPrimitives.WriteUInt64BigEndian(bytes, state.hash);
+            Convert.TryToHexStringLower(bytes, key[^16..], out _);
         });
     }
 }
