@@ -111,6 +111,11 @@ public sealed class RedisDedupe : IRedisDedupe
         if (string.IsNullOrWhiteSpace(cacheKey))
             throw new ArgumentException("Cache key cannot be null or whitespace.", nameof(cacheKey));
 
-        return $"{cacheKey}:{hash:x16}";
+        return string.Create(cacheKey.Length + 17, (cacheKey, hash), static (key, state) =>
+        {
+            state.cacheKey.AsSpan().CopyTo(key);
+            key[^17] = ':';
+            state.hash.TryFormat(key[^16..], out _, "x16");
+        });
     }
 }
